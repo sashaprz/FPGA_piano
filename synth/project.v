@@ -1,4 +1,4 @@
-module project(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, VGA_R, VGA_G, VGA_B,
+module project(CLOCK_50, KEY, PS2_CLK, PS2_DAT, HEX0, HEX1, heldkeys, VGA_R, VGA_G, VGA_B,
                 VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
     input CLOCK_50;
     input [3:0] KEY;
@@ -162,7 +162,7 @@ module draw_piano(clock, resetn, held_keys, VGA_x, VGA_y, VGA_color, VGA_write);
     output reg VGA_write;
 
     reg bg;      // 0 = painting gray background, 1 = drawing piano
-    reg [7:0] bx;    
+    reg [7:0] bx;     
     reg [6:0] by;     
 
     reg [3:0] n; // which key we're drawing
